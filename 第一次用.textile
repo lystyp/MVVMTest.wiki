@@ -11,3 +11,5 @@ binding class的成員就是包含layout的button啦text啦之類的，可以直
 binding = DataBindingUtil.setContentView(this, R.layout.activity_main);
 來連接activity和layout~~~
 
+----------------------------------------------
+用觀察者來觀察資料有沒有變來更新UI
