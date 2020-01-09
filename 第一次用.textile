@@ -13,3 +13,12 @@ binding = DataBindingUtil.setContentView(this, R.layout.activity_main);
 
 ----------------------------------------------
 用觀察者來觀察資料有沒有變來更新UI
+
+xml裡的元件的data都是從Observable物件來的，
+然後Observable物件是從xml裡宣告的variable來的，
+有兩種方式會使UI更新，
+1.Activity一開始在onCreate的時候會去call binding 來set variable，
+這時候就會通知有用到這個variable的UI要更新了，
+如果沒有set variable，UI會是用那個variable的type的default值，
+
+2.就是一般的call Observable物件的set了
