@@ -1,0 +1,13 @@
+MVVM就是用一個Model - View - ViewModel
+
+首先要gradle那邊把data biding打開，接著layout的最外層要包一個最base的那種layout，
+接著build > make project，
+Android studio就會幫我生的一個binding class是根據我的layout的xml來生成的，
+
+接著Activity本來是透過setContentView來連結layout，
+現在不要，要先宣告一個binding class(這個相當於layout的代言人之類的吧~)，
+binding class的成員就是包含layout的button啦text啦之類的，可以直接call來用，就不需要再一大堆的findViewByID了
+接著用
+binding = DataBindingUtil.setContentView(this, R.layout.activity_main);
+來連接activity和layout~~~
+
