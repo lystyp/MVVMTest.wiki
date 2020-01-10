@@ -12,6 +12,7 @@ binding = DataBindingUtil.setContentView(this, R.layout.activity_main);
 來連接activity和layout~~~
 
 ----------------------------------------------
+>>> data bind UI
 用觀察者來觀察資料有沒有變來更新UI
 
 xml裡的元件的data都是從Observable物件來的，
@@ -22,3 +23,15 @@ xml裡的元件的data都是從Observable物件來的，
 如果沒有set variable，UI會是用那個variable的type的default值，
 
 2.就是一般的call Observable物件的set了
+
+----------------------------------------------
+ >>> Context
+不要儲存Activity/Fragment的內容或context在ViewModel中
+如果ViewModel裡面要用到context的話，可以 MainViewModel extends AndroidViewModel
+ mContext = application.getApplicationContext();
+來取得
+https://ithelp.ithome.com.tw/articles/10193118
+
+----------------------------------------------
+>>> 傳參數到ViewModel
+
