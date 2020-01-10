@@ -25,3 +25,26 @@ mLastVersion，如果mLastVersion < mVersion ，Observer 的onChange就會被cal
 
 SingleLiveEvent還是會有一些問題，應該有其他解法比較好
 https://juejin.im/post/5bfb4d97f265da6130748b5f
+
+-----------------------------------------------------------------
+ >>> 用MutableLiveData來做data binding而不是用Observable物件
+
+做法都跟Observable物件的binding一樣，只是差在
+Observable物件在set值的時候，會一路通知到layout那邊叫他UI變更(透過binding物件)，
+但是MutableLiveData原先互動的對象只有自己的observe callback，並沒有包含binding那邊(就是layout那邊)，
+
+我猜啦!流程大概是下面那樣
+Observable物件:
+Binding在set variable的時候就會順便去監聽所有用到的物件，如果是不能監聽的物件就不監聽而已，一樣可以拿到一開始的值，
+Observable物件變更值 > 通知所有觀察他的人(就是binding啦)"欸我資料變囉" > Binding去變更layout的值
+
+MutableLiveData:
+因為MutableLiveData不是可監聽的物件，所以值變的時候，跟binding沒什麼關係，
+以上是舊版的MutableLiveData，
+後來有支援data binding的新版MutableLiveData就不一樣了~~~
+https://juejin.im/post/5a4b89e2f265da430e4f896f
+好網址看不太懂，我自己猜一下，大概是
+MutableLiveData新版現在是可以被觀察的物件了，只是仍然有一個問題是，MutableLiveData是follow 生命週期決定要不要通知觀察者的，
+如果我不知道MutableLiveData要follow哪一個context的生命週期，那我就都不通知觀察者了(這裡是binding)，因為沒有生命週期可以判斷
+要不要傳，所以binding call setLifecycleOwner來設定監聽的MutableLiveData要follow哪一個context，這樣binding觀察MutableLiveData
+才會真正work~~~~~~~~~~
