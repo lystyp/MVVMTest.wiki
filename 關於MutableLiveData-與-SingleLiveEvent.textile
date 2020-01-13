@@ -20,8 +20,8 @@ mLastVersion，如果mLastVersion < mVersion ，Observer 的onChange就會被cal
 
 把MutableLiveData 改成SingleLiveEvent，基本原理都差不多，最主要只是差在
     MutableLiveData 的mVersion 是自己記，而mLastVersion是Observer記
-    SingleLiveEvent則是mVersion跟mLastVersion都是自己記，他就不會去管被註冊的幾個callback，反正只要值改變，
-    我就改變mVersion，然後去比對mLastVersion，如果不一樣就送一次callback，接者改變mLastVersio，這樣就只會送一次了~
+    SingleLiveEvent則是Observer會去看SingleLiveEvent的一個紀錄現在事件是不是啟動的變數(好像叫mActivity)，
+    如果值變更就設為false，接著Observer檢查這個，發現是false就送callback，接著把值改成true
 
 SingleLiveEvent還是會有一些問題，應該有其他解法比較好
 https://juejin.im/post/5bfb4d97f265da6130748b5f
