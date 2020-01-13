@@ -34,4 +34,5 @@ https://ithelp.ithome.com.tw/articles/10193118
 
 ----------------------------------------------
 >>> 傳參數到ViewModel
+會用到ViewModel的Factory
 
