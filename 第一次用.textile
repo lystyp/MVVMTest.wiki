@@ -35,4 +35,5 @@ https://ithelp.ithome.com.tw/articles/10193118
 ----------------------------------------------
 >>> 傳參數到ViewModel
 會用到ViewModel的Factory
-
+ViewModelProvider.Factory和NewInstanceFactory 的差別在於，ViewModelProvider.Factory 每次都會重新創建一個新的 ViewModel， NewInstanceFactory 則是同一個實例
+用法不知有沒有差，我先用NewInstanceFactory 吧
